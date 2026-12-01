@@ -6,7 +6,9 @@ Tejas Lohia, Matthew Graham, Andrew Drake, Ashish Mahabal · *under review at IC
 
 LagFormer estimates the period of a sparse, irregularly sampled series **without searching a grid of trial frequencies**. A transformer encodes every observation, an exact correlogram measures self-similarity on a logarithmic lag axis, and a harmonic comb reads all multiples of each candidate period at once. The output is a distribution over log-period. A light second stage then sharpens the estimate inside the selected harmonic.
 
-![LagFormer architecture](assets/lagformer_architecture.png)
+![Raw and folded light curves](assets/lagformer_folds.png)
+
+*Four held-out ZTF light curves. **Top:** the raw series, 749 to 1,536 sparse, irregular observations spread over 4.4 to 6 years. **Bottom:** the same points folded at LagFormer's period $\hat P$ (two cycles shown). Colour is observation time, so a wrong period would smear the fold into a colour gradient. θ is the fold dispersion at $\hat P$ (lower is tighter), and θ\* is the same at the published catalogue period.*
 
 ---
 
