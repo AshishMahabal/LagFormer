@@ -1,14 +1,14 @@
-"""Second stage, step 3: fold quality against the catalogue (Table 2 of the paper).
+"""Second stage, step 3: fold quality against the reference period (Table 2 of the paper).
 
 For every period source the observations are folded and scored with the
 alignment-averaged Stellingwerf theta (18 phase bins, 80 bin origins; theta.py).
-A series enters the comparison only if the catalogue period itself folds
+A series enters the comparison only if the reference period itself folds
 (theta < 0.7), and theta is only compared between periods at the same harmonic
 (within 10%). Reported: the share of series on which each estimate folds more
-tightly than the catalogue period (with a 2,000-resample bootstrap interval),
+tightly than the reference period (with a 2,000-resample bootstrap interval),
 for the first-stage estimate alone, after the ladder, and after the polish, on
-the common subset where every seed agrees with the catalogue; plus the
-catalogue itself refined (the ceiling) and an optional control arm on its own
+the common subset where every seed agrees with the reference; plus the
+reference itself refined (the ceiling) and an optional control arm on its own
 same-harmonic subset.
 
     python fold_table.py --refined runs/real --polished runs/real --h5 data/real.h5 \\

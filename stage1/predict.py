@@ -1,4 +1,4 @@
-"""First-stage inference on any light-curve store (e.g. the real held-out set).
+"""First-stage inference on any series store (e.g. the real held-out set).
 
     python predict.py --ckpt runs/lagformer_s42/best.pt --h5 data/real.h5 \
         --out runs/lagformer_s42/real_pred.npz

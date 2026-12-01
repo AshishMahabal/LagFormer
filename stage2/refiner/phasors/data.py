@@ -1,9 +1,9 @@
 """Training data of the contraction network.
 
 Two HDF5 files (paths from $REFINER_TABLE_H5 / $REFINER_LC_H5, default data/):
-  table: obj_idx (row into the light-curve file), P_true, P_pred_corrected (the
+  table: obj_idx (row into the series file), P_true, P_pred_corrected (the
          first-stage start P0), rel_err_pre, harmonic_factor, split (0/1/2)
-  light curves: t, mag, magerr, n_valid, snr, class (same layout as stage 1)
+  series: t, mag, magerr, n_valid, snr, class (same layout as stage 1)
 """
 from __future__ import annotations
 

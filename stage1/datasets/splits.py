@@ -1,6 +1,6 @@
-"""Load a light-curve store onto the GPU and cut training/evaluation batches.
+"""Load a series store onto the GPU and cut training/evaluation batches.
 
-Store layout (HDF5, one row per light curve, padded to max_len columns):
+Store layout (HDF5, one row per series, padded to max_len columns):
   t (N, L) float64 times in days, mag (N, L) float32, magerr (N, L) float32,
   n_valid (N,) int number of real observations per row, log_period (N,) float32
   log10 of the period in days, oid_source (N,) int id of the template a row was

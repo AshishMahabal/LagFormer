@@ -1,4 +1,4 @@
-"""Transformer encoder over irregularly sampled observations (time encoding + magnitude + error)."""
+"""Transformer encoder over irregularly sampled observations (time encoding + value + error)."""
 from __future__ import annotations
 
 import math

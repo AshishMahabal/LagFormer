@@ -17,7 +17,7 @@ model:
   dt_bias: false
   dt_bias_freqs: 64
   spread_init: true
-  use_err: true           # photometric error is an encoder input
+  use_err: true           # measurement error is an encoder input
   grad_ckpt: false
   obs_fusion: add         # embedding = PE(t) + W m + V log e
   pe_proj: false
