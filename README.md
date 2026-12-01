@@ -1,18 +1,26 @@
-# LagFormer
+<div align="center">
 
-### Period regression for sparse, irregularly sampled time series, without a frequency grid
+# LagFormer: Regressing Periods from Sparse, Irregularly Sampled Series
 
-**Tejas Lohia**<sup>1,\*</sup> · Matthew Graham<sup>2</sup> · Andrew Drake · **Ashish Mahabal**<sup>2,\*</sup><br>
-<sup>1</sup>IIT Gandhinagar · <sup>2</sup>Caltech · <sup>\*</sup>Equal contribution · *under review at ICLR 2027*
+**Tejas Lohia**<sup>1,\*</sup> · **Matthew Graham**<sup>2</sup> · **Andrew Drake** · **Ashish Mahabal**<sup>2,\*</sup>
+
+<sup>1</sup>Indian Institute of Technology Gandhinagar · <sup>2</sup>California Institute of Technology
+<br><sup>\*</sup>Equal contribution · *Under review at ICLR 2027*
 
 [![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-e76f51.svg)](https://arxiv.org/abs/XXXX.XXXXX)
 [![License](https://img.shields.io/badge/License-Apache_2.0-4f7c99.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.9%2B-4f7c99.svg)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.5-4f7c99.svg)
 
-![Sparse record, a 10-cycle zoom and the fold at LagFormer's period](assets/hero.png)
+<img src="assets/hero.png" width="100%" alt="Sparse record, a 10-cycle zoom and the fold at LagFormer's period">
 
-<sub>Real held-out series with 225–271 points over thousands of cycles. Any 10 cycles hold 1–4 points, yet folding at LagFormer's P̂ recovers the shape. θ: fold dispersion (lower is tighter).</sub>
+*Real held-out series with 225–271 points spread over thousands of cycles. Any 10 cycles hold only
+1–4 points, yet folding all points at LagFormer's period P̂ recovers the shape.
+θ is the fold dispersion (lower is tighter).*
+
+</div>
+
+---
 
 ## Why
 
@@ -22,7 +30,12 @@ return a harmonic. Learned models built for dense or regular data have nothing t
 
 ## How
 
-![Correlation at lags k·P̂ vs (k+½)·P̂](assets/comb.png)
+<div align="center">
+<img src="assets/comb.png" width="100%" alt="Correlation at lags k·P̂ vs (k+½)·P̂">
+
+*Correlation at lags k·P̂ (orange) vs. halfway between (grey), k = 1…218, for the three series above.*
+
+</div>
 
 A periodic series resembles itself at lags P, 2P, 3P, … even when no cycle is sampled. LagFormer reads
 this directly: **transformer encoder → exact log-lag correlogram → harmonic comb over 218 multiples →
