@@ -12,10 +12,12 @@
 
 ![Sparse record, a 10-cycle zoom and the fold at LagFormer's period](assets/hero.png)
 
-**Any 10 cycles of these series hold only a handful of points** (orange), and on average a series has
-fewer than two points per cycle, down to 0.06. LagFormer still recovers the period from the whole
-record: folding all points at its estimate P̂ gives the clean shape on the right (θ = fold dispersion,
-lower is tighter; the reference is a published period for the same series).
+**Three real held-out series with only 225–271 points spread over 2,800–16,300 cycles** (0.02–0.10
+points per cycle). Any 10 cycles hold one to four points (orange). LagFormer still recovers the period
+from the whole record: folding all points at its estimate P̂ gives the clean shape on the right
+(θ = fold dispersion, lower is tighter; the reference is a published period for the same series).
+Examples are chosen by a fixed rule: held-out, at most 300 points, LagFormer within 0.1% of the
+reference and folding at least as tightly, lowest θ per shape.
 
 ---
 
@@ -36,8 +38,8 @@ cycles**. This rules out the usual tools:
 ![Correlation at lags k·P̂ against (k+½)·P̂ for k = 1..218](assets/comb.png)
 
 A series that repeats every P resembles itself at lags P, 2P, 3P, … even when no single cycle is
-sampled. Above, for the three series of the first figure, the values agree at lags k·P̂ (orange) and
-disagree halfway between (grey), across all 218 multiples. LagFormer is built to read exactly this:
+sampled. Above, for the three series of the first figure, the values agree far more at lags k·P̂
+(orange) than halfway between (grey), across the 218 multiples, from only a few hundred points. LagFormer is built to read exactly this:
 
 1. **Encode** each observation (time, value, error) with a transformer into 24 channels: the
    normalised value plus 23 learned channels.
@@ -96,7 +98,7 @@ correlogram (56.25 vs 47.01), and +6.1 with 5% outliers.
 21.0 s for conditional entropy. Stage 2 adds 86 ms.
 
 <details>
-<summary><b>Gallery: four more real series, raw and folded at P̂</b></summary>
+<summary><b>Gallery: four more held-out series with 205–283 points, raw and folded at P̂</b></summary>
 <br>
 <img src="assets/gallery.png" width="100%" alt="Raw and folded real series">
 </details>
