@@ -1,0 +1,73 @@
+# LagFormer first stage: the configuration of every reported run (seeds 42, 43, 44).
+# The three seeds differ only in --seed. Ablations = this file + one override:
+#   no per-candidate CNN   --comb-cnn-width 0
+#   raw channel only       --lag-channels 1
+#   K = 54 comb multiples  --n-harm 54
+#   harmonic hinge off     --harm-weight 0
+
+model:
+  # encoder
+  d_model: 384
+  n_blocks: 8
+  n_heads: 8
+  ffn_hidden: 2048
+  dropout: 0.1
+  pe_p_min: 0.002         # time encoding: d_model/2 log-spaced periods in [pe_p_min, pe_p_max]
+  pe_p_max: 1000.0
+  dt_bias: false
+  dt_bias_freqs: 64
+  spread_init: true
+  use_err: true           # photometric error is an encoder input
+  grad_ckpt: false
+  obs_fusion: add         # embedding = PE(t) + W m + V log e
+  pe_proj: false
+  pe_learn_freq: false
+  amp: true               # bf16 autocast; the correlogram and the loss run in fp32
+  enc_packed: true        # encoder runs on valid observations only (nested tensors)
+
+  # lag correlogram, harmonic comb and decoder
+  arch: lag
+  lag_channels: 24        # C: raw value + 23 learned channels
+  n_harm: 218             # K: comb multiples
+  comb_width: 256
+  comb_cnn_width: 32      # per-candidate CNN over the (channel x multiple) map; 0 = linear mix
+  comb_cnn_layers: 3
+  comb_cnn_kp: 1
+  lag_refine: 4           # lag-bin width = period-bin width / lag_refine
+  lag_chunk: 64           # chunk size of the reference (non-Triton) path
+  lag_fused: true         # Triton kernels for the lag pair statistics
+  lag_kappa: 4.0          # shrinkage: pseudo-pairs per lag bin
+  cnn_width: 256
+  cnn_layers: 6
+  global_bias: true
+  predict_win: 8          # half-width (bins) of the local posterior mean used for decoding
+
+data:
+  h5_path: data/synthetic.h5   # resolved under $LAGFORMER_DATA (see README)
+  split_from_file: true        # use the store's template-disjoint train/val/test column
+  seq_len: 1536
+  train_frac: 0.6              # only used when split_from_file is false
+  val_frac: 0.2
+  split_seed: 42
+  device: cuda:0
+  seed: 42
+  obs_dropout: 0.08
+
+regress:
+  epochs: 8
+  batch_size: 64
+  lr: 0.0007
+  enc_lr_mult: 0.5
+  weight_decay: 0.05
+  freeze_encoder: false
+  hl_lo: -2.0             # period grid: hl_bins bins over log10 P in [hl_lo, hl_hi]
+  hl_hi: 2.08
+  hl_bins: 512
+  hl_sigma_bins: 2.0      # HL-Gauss target width in bins
+  balance_alpha: 0.5      # period-balanced sampling exponent
+  eval_every: 2
+  val_subset: 0           # 0 = full validation split
+  ema: 0.999              # EMA weights are scored and saved
+  harm_weight: 0.3        # harmonic hinge (P/2, 2P, P/3, 3P)
+  harm_margin: 1.0
+  harm_warmup_frac: 0.15

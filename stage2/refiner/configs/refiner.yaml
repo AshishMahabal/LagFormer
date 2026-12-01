@@ -1,0 +1,37 @@
+# Second-stage contraction network, as trained for the paper (5,018,396 parameters).
+# span0 here is the training band; at inference refine.py uses --span0 0.0125.
+lag_refiner:
+  span0: 0.02
+  chunk_frac: 0.15      # chunk length T_s = chunk_frac / band half-width
+  n_lag: 32             # lags d = 1..32
+  n_harm: 2             # profile harmonics h = 1, 2
+  n_bins: 32            # phase bins of the per-chunk folded profile
+  kappa_scale: 1.0
+  var_shrink: 4.0
+  var_weight: false
+  max_chunks: 512
+  min_chunks: 24
+  min_pts: 1
+  err_weight: true      # 1/e^2 weights
+  rungs: 8
+  beam: 1
+  n_comp: 24            # mixture components (learned queries)
+  k_sigma: 4.0          # child half-width = min(b, max(k_sigma * sigma * b, floor))
+  floor_cycles: 0.05    # floor = floor_cycles / T
+  gold_keep: true       # training only: keep a child that still contains the truth
+  d_model: 256
+  depth: 6
+  heads: 8
+  ff_mult: 4
+  dropout: 0.1
+  sigma_min: 0.0003
+  batch_size: 96
+  lr: 0.0003
+  weight_decay: 0.01
+  epochs: 25
+  warmup_frac: 0.05
+  grad_clip: 1.0
+  discount: 0.8         # rung r weighted by discount^(rungs-1-r)
+  w_contains: 0.3       # weight of the band-containment BCE
+  seed: 0
+  num_workers: 6
