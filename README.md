@@ -2,7 +2,7 @@
 
 # LagFormer: Regressing Periods from Sparse, Irregularly Sampled Series
 
-**Tejas Lohia**<sup>1,\*</sup> · **Matthew Graham**<sup>2</sup> · **Andrew Drake** · **Ashish Mahabal**<sup>2,\*</sup>
+**Tejas Lohia**<sup>1,\*</sup> · **Matthew Graham**<sup>2</sup> · **Andrew Drake**<sup>2</sup> · **Ashish Mahabal**<sup>2,\*</sup>
 
 <sup>1</sup>Indian Institute of Technology Gandhinagar · <sup>2</sup>California Institute of Technology
 <br><sup>\*</sup>Equal contribution · *Under review at ICLR 2027*
