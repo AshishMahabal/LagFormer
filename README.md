@@ -7,7 +7,7 @@
 <sup>1</sup>Indian Institute of Technology Gandhinagar · <sup>2</sup>California Institute of Technology
 <br><sup>\*</sup>Equal contribution · *Under review at ICLR 2027*
 
-[![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-e76f51.svg)](https://arxiv.org/abs/XXXX.XXXXX)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.01103-e76f51.svg)](https://arxiv.org/abs/2612.01103)
 [![License](https://img.shields.io/badge/License-Apache_2.0-4f7c99.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.9%2B-4f7c99.svg)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.5-4f7c99.svg)
